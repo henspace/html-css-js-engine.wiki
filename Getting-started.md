@@ -6,5 +6,5 @@ The first step in using the _HCJE_ is to add it to your host project. The _HCJE_
 
 ## Step 2: Initialise the game area
 
-In your game's initialisation script you will need to establish the area in which the game is played.
+In your game's initialisation script you will need to establish the area in which the game is played. See [Initialising the game area](initialising-the-game-area).
 
