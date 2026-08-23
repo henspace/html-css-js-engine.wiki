@@ -1,8 +1,8 @@
-The following steps should help you get started with the engine. 
+The following steps should help you get started with the _HCJE_. 
 
-## Step 1: Add the engine to your project
+## Step 1: Add the _HCJE_ to your project
 
-The first step in using the engine is to add it to your host project. The engine has been designed to be installed as a subproject; this will allow you to keep up with any changes. See [[InstallSubproject|Installing as a subproject]] for details.
+The first step in using the _HCJE_ is to add it to your host project. The _HCJE_ has been designed to be installed as a subproject; this will allow you to keep up with any changes. See [Installing as a subproject](installing-as-a-subproject) for details.
 
 ## Step 2: Initialise the game area
 
