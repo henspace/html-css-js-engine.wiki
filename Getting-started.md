@@ -37,6 +37,7 @@ outputFolder
 <link rel='stylesheet' href='_hcje/styles/style.css'>
 ...
 <script type = 'module' src='_hcje/scripts/hcje-lib.js'></script>
+```
 
 The _HCJE_ should now be installed ready for use. 
 
