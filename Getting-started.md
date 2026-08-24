@@ -1,72 +1,90 @@
-The following steps should help you get started with the _HCJE_. 
+The following steps should help you get started with the _HCJE_. The _HCJE_ has been designed to facilitate incorporation into a project as a 
+[Git submodule](https://git-scm.com/book/en/v2/Git-Tools-Submodules) and contains build tools that run in a _Node.js_ environment. 
 
-# Step 1: Add the _HCJE_ to your project
+# Add the _HCJE_ to your project
 
-The _HCJE_ has been designed to facilitate incorporation into a project as a 
-[Git submodule](https://git-scm.com/book/en/v2/Git-Tools-Submodules). The build tools assume that if included as a
-submodule, the default name, _hcje&#8209;css&#8209;js&#8209;engine_, will have been used and it will have been added to the root. So the 
-structure for your files is expected to be:
+This guide assumes that your current project structure looks something like this:
 
-Note that because the _HCJE_ is installed as a subproject, its default location will be in a folder at the same level as the project's source. The typical folder structure is shown below.
+```
+myProject
+    package.json
+    + source
+        index.html
+        + other source files and required folders
+```
+> [!TIP]
+Although you can name the _source_ folder anything you like, _src_ for example, keeping the name as above will make this guide easier to follow and reduce any necessary editing of the configuration files used by the project.
+
+If you don't have a _package.json_ file yet, you can run `npm init` from within 
+
+To install the _HCJE_ as a submodule in the project structure above, you can simple run the following command from within the _myProject_ folder:
+
+```
+git submodule add https://github.com/henspace/html-css-js-engine source
+```
+
+The result should be:
 
 ```
 myProject
     + source
-        + index.html
+        index.html
         + other source files and required folders
-    + hcje-css-js-engine
-        + all the hcje files
+        + html-css-js-engine
+            + all the hcje files
 ```
 
-When loading items from the _HCJE_, they will need to be referenced from the main _index.html_ file by using `../` to traverse up a level outside of the source's root folder. This works for local testing, but will not work in the final build. To counter this problem, the build script automatically  replaces any occurrences of `../html-css-js-engine/source/hcje/` with `_hcje/` and places the _HCJE_ files in a subfolder named _\_hcje_.
+>[!WARNING]
+> Make sure the _HCJE_ submodule is installed in the same folder as _index.html_ and the rest of the source, and that its name is not changed from its default of _html&#8209;css&#8209;js&#8209;engine_ as this name and location are required for the build script to operate correctly.
 
 The _HCJE_ should now be installed ready for use. 
 
-# Step 2: Add scripts to your package.json file
+# Add scripts to your package.json file
 
-To utilise some of the tools in the _HCJE_, you should modify your _package.json_ file to facilitate running the scripts. Typically your `scripts` property should include the following:
+To utilise some of the tools in the _HCJE_, you must modify your _package.json_ file to facilitate running the scripts. Typically your `scripts` property should include the following:
 
 ```json
   "scripts": {
     "prebuild": "npm run test",
-    "build": "node ./html-css-js-engine/tools/build/build.js ./build-config.json",
-    "test": "node ./html-css-js-engine/tools/testing/runner.js test-config.json",
-    "serve-build": "node ./html-css-js-engine/tools/server/server.js 8080 build",
-    "serve": "node ./html-css-js-engine/tools/server/server.js 8080 ."
+    "build": "node ./source/html-css-js-engine/tools/build/build.js ./build-config.json",
+    "test": "node ../source/html-css-js-engine/tools/testing/runner.js test-config.json",
+    "serve-build": "node ./source/html-css-js-engine/tools/server/server.js 8080 ./build",
+    "serve-source": "node ./source/html-css-js-engine/tools/server/server.js 8080 ./source"
   },
 ``` 
 
 The build and test commands require JSON configuration files, _build-config.json_ and _test-config.json_ respectively. There are sample configuration files in the _HCJE_ submodule in the folder _resources\_for\_submodule\_users_. You can copy these into the root folder of your project alongside _package.json_. 
 
-The default build configuration will not create a zip file of the resulting build. If you require a zipped version of the build, you will need to edit the _build&#8209;config.json_ file and set the `zippedOutputDir` property; if using Windows, you will probably need to alter the `zipOptions.win32.cmd` property as well. 
+>[!NOTE]
+> The default build configuration will not create a zip file of the resulting build. If you require a zipped version of the build, you will need to edit the _build&#8209;config.json_ file and set the `zippedOutputDir` property; if using Windows, you will probably need to alter the `zipOptions.win32.cmd` property as well. 
 
-# Step 3: Modify your game's _index.html_ to load the _HCJE_
+# Modify your game's _index.html_ to load the _HCJE_
 
 Your _index.html_ page will need to load the _HCJE_ style sheet, your style sheet, the _HCJE_ scripts, and finally your own game scripts. The following code shows the way to do this.
 
-[!NOTE]
+>[!NOTE]
 > The _HCJE_ code has been written to allow you to test your game without needing to build the game first. This means that when the _HCJE_ has been installed in your project's root directory alongside you own code, which is assumed to be in 
 
 ```html
 <html>
   <head>
     …
-    <link rel='stylesheet' href='../html-css-js-engine/source/hcje/styles/style.css'>
-    <link rel='stylesheet' href='./styles/style.css'>
+    <link rel='stylesheet' href='html-css-js-engine/source/hcje/styles/style.css'>
+    <link rel='stylesheet' href='styles/style.css'>
   <head>
   …
   <body>
     <p>Loading. Please wait.</p>
   </body>
-  <script type = 'module' src='../html-css-js-engine/source/hcje/scripts/hcje-lib.js'></script>
-  <script type = 'module' src='./scripts/index.js'></script>
+  <script type = 'module' src='html-css-js-engine/source/hcje/scripts/hcje-lib.js'></script>
+  <script type = 'module' src='scripts/index.js'></script>
 </html>
 ```
 
-[NOTE!]
-> These commands allow the css and js files of the _HCJE_ to be accessed from _index.html_ in the project's source folder. However,
-although using `../` to traverse up a level outside of the source's root folder will work for local testing, it is not appropriate for the final build. As such, the build tools automatically flatten the _HCJE_ folder and place the _HCJE's_ script files in a subdirectory named _\_hcje_ and modify the link and script lines above. The resulting output will be:
+>[!WARNING]
+> The build tools automatically flatten the _HCJE_ folder and place the _HCJE's_ script files in a subdirectory named _\_hcje_ and modify the link and script lines above by replacing `html-css-js-engine/source/hcje` with `_hcje`. As such it is important to write the references to the _HCJE_ style and script files as shown above.
 
+The result of the build process is summarised below.
 ```
 outputFolder
   + index.html
@@ -80,35 +98,50 @@ outputFolder
 <script type = 'module' src='_hcje/scripts/hcje-lib.js'></script>
 ```
 
+When we start writing our game code we will remove the content of the `<body>`. This means that _index.html_ can contain any information we like to indicate to the user that we are loading.
 
-All of the content of _index.html_ page will be generated by the _HCJE_. However, as there may well be a delay in loading the _HCJE_ your initial page should include some loading guidance which can be removed once the _HCJE_ has loaded. An example _index.html_ file is shown below.
-
-Note the script src link to the _HCJE_ script is loading the file from the _HCJE_ submodule. This is modified during the build. See [Getting started](getting-started) if this is unclear.
-
-```html
-<html>
-  …
-  <body>
-    <p>Loading. Please wait.</p>
-  </body>
-  <script type = 'module' src='../html-css-js-engine/source/hcje/scripts/hcje-lib.js'></script>
-  <script type = 'module' src='./scripts/index.js'></script>
-</html>
-```
-
-# Step 3: Create the game area
+# Create the game area
 
 We now need to use code in our _index.js_ script to clear the loading information from the body and create the game area. Add the following code to your script. You can change the `GAME_WIDTH_` and `GAME_HEIGHT` constants to your own preferred values.
 
 ```js
-const GAME_WIDTH = 672;
-const GAME_HEIGHT = 420;
+/**
+ * Start the game. Any body content is remove and the game area is created. Then a welcome dialog is displayed
+ * before calling the main gameLoop function.
+ */ 
+function startGame() {
+  const GAME_WIDTH = 672;
+  const GAME_HEIGHT = 420;
+  document.body.replaceChildren();
+  const gameArea = new hcjeLib.domTools.GameArea({
+    width: GAME_WIDTH,
+    height: GAME_HEIGHT,
+  });
+  const title = new hcjeLib.domTools.createChild(gameArea, 'p', 'game-title');
+  title.innerText = 'My game';
+}
 
+// execute the game
+startGame();
+```
+
+The initialisation code is in a function named `startGame` and at the very bottom of the file we call `startGame()` to get going. The function clears the existing body, creates the game area and adds a title. If you run it you should see a rather boring grey rectangle appear.
+
+> [!NOTE]
+> information about the `createChild` and `createGameArea` methods can be found in the [hcje/domTools](https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_domTools.html) module documentation.
+
+# Add a welcome dialog
+
+Most games have music, but music can only be started in HTML games in response to a user action. So, in most games you will want to start with a button being clicked. In the code modification we'll make the following changes:
+
+* Create a `gameLoop` function. This will hold our main game code when we get round to writing it.
+* Modify `startGame` to create a welcome dialog and then call the `gameLoop` function.
+
+```
 /**
  * The main game loop.
  */
-function gameLoop() {
-  // main code will go here.
+function gameLoop(gameArea) {
 }
 
 /**
@@ -116,6 +149,8 @@ function gameLoop() {
  * before calling the main gameLoop function.
  */ 
 function startGame() {
+  const GAME_WIDTH = 672;
+  const GAME_HEIGHT = 420;
   document.body.replaceChildren();
   const gameArea = new hcjeLib.domTools.GameArea({
     width: GAME_WIDTH,
@@ -132,10 +167,43 @@ function startGame() {
       {id: 'PLAY', label: 'Play'},
     ]
   })
-    .then((id) => {
-    });
+    .then((id) => gameLoop(gameArea)) 
 }
 
 // execute the game
 startGame();
 ```
+
+If you run this code, you should finish up with a welcome dialog appearing that closes when you click the play button.
+
+> [!NOTE]
+> information about the `createDialog` method can be found in the [hcje/domTools](https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_domTools.html) module documentation.
+
+# Add a sprite
+
+To make things a little more interesting, let's add a simple text sprite in our game loop
+
+Modify the `gameLoop` function so it contains code to create and position a simple text sprite.
+
+```
+/**
+ * The main game loop.
+ */
+function gameLoop(gameArea) {
+  const mySprite = hcjeLib.sprites.createTextSprite(gameArea, "HELLO *WORLD*",
+    { markdown: true,
+      dimensions: {width: 64, height: 64}
+    });
+  const gameDimensions = gameArea.designDims;
+  mySprite.position = {x: gameDimensions.width / 2, y: gameDimensions.height / 2, angle: Math.PI};
+}
+```
+
+This code simply creates a text sprite and then positions it near the middle of the game area. It's not actually centred as the position is the top-left corner of the sprite and not its centre.
+
+https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_sprites.Sprite.html
+
+>[!NOTE]
+> Information about the Sprite class can be found in the [hcje/sprites.Sprite](https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_sprites.Sprite.html) documentation
+
+That completes the getting started guide. To explore further techniques, check the other sections in this wiki.
