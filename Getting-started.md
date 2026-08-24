@@ -22,9 +22,9 @@ When loading items from the _HCJE_, they will need to be referenced from the mai
 
 The _HCJE_ should now be installed ready for use. 
 
-# Step 3: Add scripts to your package.json file
+# Step 2: Add scripts to your package.json file
 
-To utilise some of the tools in _HCJE_, you should modify your _package.json_ file to facilitate running the scripts. Typically your `scripts` property should include the
+To utilise some of the tools in the _HCJE_, you should modify your _package.json_ file to facilitate running the scripts. Typically your `scripts` property should include the following:
 
 ```json
   "scripts": {
@@ -36,15 +36,16 @@ To utilise some of the tools in _HCJE_, you should modify your _package.json_ fi
   },
 ``` 
 
-## Add configuration files
+The build and test commands require JSON configuration files, _build-config.json_ and _test-config.json_ respectively. There are sample configuration files in the _HCJE_ submodule in the folder _resources\_for\_submodule\_users_. You can copy these into the root folder of your project alongside _package.json_. 
 
-The build and test commands require JSON configuration files, _build-config.json_ and _test-config.json_ respectively.
+The default build configuration will not create a zip file of the resulting build. If you require a zipped version of the build, you will need to edit the _build&#8209;config.json_ file and set the `zippedOutputDir` property; if using Windows, you will probably need to alter the `zipOptions.win32.cmd` property as well. 
 
+# Step 3: Modify your game's _index.html_ to load the _HCJE_
 
+Your _index.html_ page will need to load the _HCJE_ style sheet, your style sheet, the _HCJE_ scripts, and finally your own game scripts. The following code shows the way to do this.
 
-# Step 2: Modify _index.html_ to load the _HCJE_
-
-Your _index.html_ page will need to load the _HCJE_style sheet, your style sheet, the _HCJE_ scripts, and finally your game scripts. The following code shows the way to do this.
+[!NOTE]
+> The _HCJE_ code has been written to allow you to test your game without needing to build the game first. This means that when the _HCJE_ has been installed in your project's root directory alongside you own code, which is assumed to be in 
 
 ```html
 <html>
@@ -62,14 +63,8 @@ Your _index.html_ page will need to load the _HCJE_style sheet, your style sheet
 </html>
 ```
 
-
-
-```
-<link rel='stylesheet' href='../html-css-js-engine/source/hcje/styles/style.css'>
-…
-<script type = 'module' src='../html-css-js-engine/source/hcje/scripts/hcje-lib.js'></script>
-```
-These commands allow the css and js files of the _HCJE_ to be accessed from _index.html_ in the project's source folder. However,
+[NOTE!]
+> These commands allow the css and js files of the _HCJE_ to be accessed from _index.html_ in the project's source folder. However,
 although using `../` to traverse up a level outside of the source's root folder will work for local testing, it is not appropriate for the final build. As such, the build tools automatically flatten the _HCJE_ folder and place the _HCJE's_ script files in a subdirectory named _\_hcje_ and modify the link and script lines above. The resulting output will be:
 
 ```
