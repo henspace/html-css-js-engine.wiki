@@ -1,5 +1,8 @@
 The following steps should help you get started with the _HCJE_. The _HCJE_ has been designed to facilitate incorporation into a project as a 
-[Git submodule](https://git-scm.com/book/en/v2/Git-Tools-Submodules) and contains build tools that run in a _Node.js_ environment. 
+[Git submodule](https://git-scm.com/book/en/v2/Git-Tools-Submodules) and contains build tools that run in a _Node.js_ environment. No additional packages need to be added to the Node environment.
+
+>[!NOTE]
+In the code samples, function comments are minimal to keep the examples as short as possible. Also in some cases the code is deliberately not as efficient as possible in order to highlight certain features of the _HCJE_. 
 
 # Add the _HCJE_ to your project
 
@@ -13,9 +16,9 @@ myProject
         + other source files and required folders
 ```
 > [!TIP]
-Although you can name the _source_ folder anything you like, _src_ for example, keeping the name as above will make this guide easier to follow and reduce any necessary editing of the configuration files used by the project.
+Although you can name the _source_ folder to anything you like, _src_ for example, keeping the name as above will make this guide easier to follow and reduce any necessary editing of the configuration files used by the project.
 
-If you don't have a _package.json_ file yet, you can run `npm init` from within 
+If you don't have a _package.json_ file yet, you can run `npm init` from within your _myProject_ folder.
 
 To install the _HCJE_ as a submodule in the project structure above, you can simple run the following command from within the _myProject_ folder:
 
@@ -41,6 +44,13 @@ The _HCJE_ should now be installed ready for use.
 
 # Add scripts to your package.json file
 
+First ensure that _package.json_ includes the following lines and that the `main` property has been removed. We are only using _package.json_ as a build tool and not for publishing Node packages.
+
+```json
+"type": "module",
+"private": true,
+```
+
 To utilise some of the tools in the _HCJE_, you must modify your _package.json_ file to facilitate running the scripts. Typically your `scripts` property should include the following:
 
 ```json
@@ -53,7 +63,7 @@ To utilise some of the tools in the _HCJE_, you must modify your _package.json_ 
   },
 ``` 
 
-The build and test commands require JSON configuration files, _build-config.json_ and _test-config.json_ respectively. There are sample configuration files in the _HCJE_ submodule in the folder _resources\_for\_submodule\_users_. You can copy these into the root folder of your project alongside _package.json_. 
+The build and test commands require JSON configuration files, _build-config.json_ and _test-config.json_ respectively. There are sample configuration files in the _HCJE_ submodule in the folder _resources\_for\_submodule\_users_. You can **copy** these into the root folder of your project alongside _package.json_. 
 
 >[!NOTE]
 > The default build configuration will not create a zip file of the resulting build. If you require a zipped version of the build, you will need to edit the _build&#8209;config.json_ file and set the `zippedOutputDir` property; if using Windows, you will probably need to alter the `zipOptions.win32.cmd` property as well. 
@@ -61,9 +71,6 @@ The build and test commands require JSON configuration files, _build-config.json
 # Modify your game's _index.html_ to load the _HCJE_
 
 Your _index.html_ page will need to load the _HCJE_ style sheet, your style sheet, the _HCJE_ scripts, and finally your own game scripts. The following code shows the way to do this.
-
->[!NOTE]
-> The _HCJE_ code has been written to allow you to test your game without needing to build the game first. This means that when the _HCJE_ has been installed in your project's root directory alongside you own code, which is assumed to be in 
 
 ```html
 <html>
@@ -106,8 +113,7 @@ We now need to use code in our _index.js_ script to clear the loading informatio
 
 ```js
 /**
- * Start the game. Any body content is remove and the game area is created. Then a welcome dialog is displayed
- * before calling the main gameLoop function.
+ * Start the game.
  */ 
 function startGame() {
   const GAME_WIDTH = 672;
@@ -125,19 +131,19 @@ function startGame() {
 startGame();
 ```
 
-The initialisation code is in a function named `startGame` and at the very bottom of the file we call `startGame()` to get going. The function clears the existing body, creates the game area and adds a title. If you run it you should see a rather boring grey rectangle appear.
+The initialisation code is in a function named `startGame` and at the very bottom of the file we call `startGame()` to get going. The function clears the existing body, creates the game area and adds a title. If you run it, you should see a rather boring grey rectangle appear.
 
 > [!NOTE]
-> information about the `createChild` and `createGameArea` methods can be found in the [hcje/domTools](https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_domTools.html) module documentation.
+> Information about the `createChild` and `createGameArea` methods can be found in the [hcje/domTools](https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_domTools.html) module documentation.
 
 # Add a welcome dialog
 
-Most games have music, but music can only be started in HTML games in response to a user action. So, in most games you will want to start with a button being clicked. In the code modification we'll make the following changes:
+Most games have music, but music can only be started in HTML games in response to a user action. So, in most games you will want to start with a button being clicked. In this code modification, we'll make the following changes:
 
 * Create a `gameLoop` function. This will hold our main game code when we get round to writing it.
 * Modify `startGame` to create a welcome dialog and then call the `gameLoop` function.
 
-```
+```js
 /**
  * The main game loop.
  */
@@ -145,8 +151,7 @@ function gameLoop(gameArea) {
 }
 
 /**
- * Start the game. Any body content is remove and the game area is created. Then a welcome dialog is displayed
- * before calling the main gameLoop function.
+ * Start the game.
  */ 
 function startGame() {
   const GAME_WIDTH = 672;
@@ -185,7 +190,7 @@ To make things a little more interesting, let's add a simple text sprite in our 
 
 Modify the `gameLoop` function so it contains code to create and position a simple text sprite.
 
-```
+```js
 /**
  * The main game loop.
  */
@@ -199,9 +204,7 @@ function gameLoop(gameArea) {
 }
 ```
 
-This code simply creates a text sprite and then positions it near the middle of the game area. It's not actually centred as the position is the top-left corner of the sprite and not its centre.
-
-https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_sprites.Sprite.html
+This code creates a simple text sprite and then positions it near the middle of the game area and rotated by 180°(&pi; radians). It's not actually centred as the position property is the sprite's top-left corner and not its centre.
 
 >[!NOTE]
 > Information about the Sprite class can be found in the [hcje/sprites.Sprite](https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_sprites.Sprite.html) documentation
