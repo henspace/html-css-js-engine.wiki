@@ -115,7 +115,7 @@ We now need to use code in our _index.js_ script to clear the loading informatio
 /**
  * Start the game.
  */ 
-function startGame() {
+async function startGame() {
   const GAME_WIDTH = 672;
   const GAME_HEIGHT = 420;
   document.body.replaceChildren();
@@ -136,14 +136,24 @@ The initialisation code is in a function named `startGame` and at the very botto
 > [!NOTE]
 > Information about the `createChild` and `createGameArea` methods can be found in the [hcje/domTools](https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_domTools.html) module documentation.
 
+> [!NOTE]
+> We've made the `startGame` function asynchronous as we may need to await other initialisation functions later in the code. It's not necessary at the moment but it could useful later on.
+
 # Add a welcome dialog
 
 Most games have music, but music can only be started in HTML games in response to a user action. So, in most games you will want to start with a button being clicked. In this code modification, we'll make the following changes:
 
-* Create a `gameLoop` function. This will hold our main game code when we get round to writing it.
+* Create a `loadAssets` functions. This will load things like sprite sheets or music when we get round to writing it.
+* Create a `gameLoop` function. This will hold our main game code, again when we get round to writing it.
 * Modify `startGame` to create a welcome dialog and then call the `gameLoop` function.
 
 ```js
+/**
+ * Load assets and set up the environment.
+ */
+function loadAssets() {
+  return Promise.resolve();
+}
 /**
  * The main game loop.
  */
@@ -153,7 +163,7 @@ function gameLoop(gameArea) {
 /**
  * Start the game.
  */ 
-function startGame() {
+async function startGame() {
   const GAME_WIDTH = 672;
   const GAME_HEIGHT = 420;
   document.body.replaceChildren();
@@ -172,6 +182,7 @@ function startGame() {
       {id: 'PLAY', label: 'Play'},
     ]
   })
+    .then((id) => loadAssets()) 
     .then((id) => gameLoop(gameArea)) 
 }
 
