@@ -236,8 +236,10 @@ That completes the getting started guide. To explore further techniques, check t
 This is where things start to get a bit more interesting. First let's modify the `loadAssets` function to load a sprite sheet. In this example, we assume you have a folder named `assets/textures` and containing an image file named `sprite-sheet.png` and an associated data file `sprite-sheet.json`. In this guide the image contains three frames as shown below:
 
 <table>
-<tr><td>player_eating0</td><td>player_eating1</td><td>player_eating2</td></tr> 
+<tr><td>player_eating0.png</td><td>player_eating1.png</td><td>player_eating2.png</td></tr> 
 </table>
+
+These represent a sprite with a basename of _player.png_, a state of _eating_, and with three frames, 0, 1 and 2.
 
 > [!NOTE]
 You can find sample files for this guide in the _HCJE_ submodule in the folder _resources\_for\_submodule\_users\assets\textures_. You can **copy** these into your source folder. 
@@ -278,5 +280,7 @@ function gameLoop(gameArea, assets) {
    mySprite.position = {x: GAME_DIMENSIONS.width / 2, y: GAME_DIMENSIONS.height / 2, angle: Math.PI};
 }
 ```
+
+You should finish up with a sprite towards the middle of the screen, but it won't be animated yet.
 
 
