@@ -248,14 +248,13 @@ function loadAssets() {
     new hcjeLib.domTools.TimeLimitedBusyIndicator()
   )
     .then((texture) => {
-      assets.textureManager.spriteFactory = new hcjeLib.sprites.DomImageSpriteFactory(gameArea);
       assets.textureManager = textureManager;
       return assets;
     });
 }
 ```
 
-The `loadSpriteSheet` method creates a [TextureManager](https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_sprites.TextureManager.html) instance which is added to the `assets` object once it has been loaded. The `spriteFactory` property of the `TextureManager` is also set to a [DOMImageSpriteFactory](https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_sprites.DomImageSpriteFactory.html). The `TextureManager` will use this factory to create sprites from the images contained in the texture.
+The `loadSpriteSheet` method creates a [TextureManager](https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_sprites.TextureManager.html) instance which is added to the `assets` object once it has been loaded. 
 
 > [!NOTE]
 > Information about the `loadSpriteSheet` method can be found in the [hcje/sprites](https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_sprites.html) module.
@@ -263,17 +262,21 @@ The `loadSpriteSheet` method creates a [TextureManager](https://henspace.github.
 Now the texture is loaded, let's replace our text sprite with an image loaded from the texture. To do this we need to modify the `playGame` function as follows:
 
 * Remove the call to the `hcjeLib.sprites.createTextSprite` as we no longer want the text sprite.
-* Create a sprite using the texture's `createSprite` method.
+* Set the factory used by the `TextureManager` to create sprites.
+* Create a sprite using the texture manager's `createSprite` method.
 
 ```js
 function playGame(gameArea, assets) {
   const GAME_DIMENSIONS = gameArea.designDims;
+  assets.textureManager.spriteFactory = new hcjeLib.sprites.DomImageSpriteFactory(gameArea);
   const mySprite = assets.textureManager.createSprite("player.png", [
     {name:"eating", interval:100, cycleType: hcjeLib.sprites.CycleType.OSCILLATE}
   ]);
    mySprite.position = {x: GAME_DIMENSIONS.width / 2, y: GAME_DIMENSIONS.height / 2, angle: Math.PI};
 }
 ```
+> [!NOTE]
+> The `spriteFactory` property of the `TextureManager` is set to a [DOMImageSpriteFactory](https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_sprites.DomImageSpriteFactory.html). The `TextureManager` will use this factory to create sprites from the images contained in the texture.
 
 > [!TIP]
 > ALthough you can use any naming convention you want for the images in the sprite sheet, if you follow the default convention you will not need to pass your own [frameNameGenerator](https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_sprites.html#~frameNameGenerator) function to the `createSprite` method. For a base name of STEM.EXT, a state of RUNNING and a frame number of five, the name of the entry in the sprite sheet is expected to be  _STEM\_RUNNING5.EXT_. The `createSprite` method always starts looking for frame 0, then 1 and so on until it ceases to find a frame.
