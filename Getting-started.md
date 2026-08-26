@@ -234,7 +234,7 @@ This is where things start to get a bit more interesting. First let's modify the
 <tr><td>player_eating0.png</td><td>player_eating1.png</td><td>player_eating2.png</td></tr> 
 </table>
 
-These represent a sprite with a basename of _player.png_, a state of _eating_, and three frames, 0, 1 and 2.
+These represent a sprite with a basename of _player.png_, a state of _eating_, and three numbered frames: 0, 1 and 2.
 
 > [!NOTE]
 You can find sample files for this guide in the _HCJE_ submodule in the folder _resources\_for\_submodule\_users\assets\textures_. You can **copy** these into your _source/assets/textures_ folder. Refer to the [hcje/sprites](https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_sprites.html) module for details on how to create your own sprite sheets.
@@ -254,7 +254,7 @@ function loadAssets() {
 }
 ```
 
-The texture object is added to the `assets` object once it has been loaded.
+The `loadSpriteSheet` method creates a [TextureManager](https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_sprites.TextureManager.html) instance which is added to the `assets` object once it has been loaded.
 
 > [!NOTE]
 > Information about the `loadSpriteSheet` method can be found in the [hcje/sprites](https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_sprites.html) module.
