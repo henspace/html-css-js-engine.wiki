@@ -116,14 +116,15 @@ We now need to use code in our _index.js_ script to clear the loading informatio
  * Load assets and set up the environment.
  */
 function loadAssets() {
-  return Promise.resolve();
+  const assets = {};
+  return Promise.resolve(assets);
 }
 
 /**
  * Start the game. Any body content is remove and the game area is created. Then a welcome dialog is displayed
  * before calling the main gameLoop function.
  */ 
-function startGame() {
+function startGame(assets) {
   const GAME_WIDTH = 672;
   const GAME_HEIGHT = 420;
   document.body.replaceChildren();
@@ -137,10 +138,10 @@ function startGame() {
 
 // execute the game
 loadAssets()
-  .then(() => startGame());
+  .then((assets) => startGame(assets));
 ```
 
-At the very bottom of the example code we call the `loadAssets` function. This function currently does nothing and just returns a resolved _Promise_. Later on it may be used to load assets that take time but which we want to ensure have completed before starting the game. The `startGame` function is called once `loadAssets` has completed. The `startGame` function clears the existing body, creates the game area and adds a title. If you run it, you should see a rather boring grey rectangle appear.
+At the very bottom of the example code we call the `loadAssets` function. This function currently does nothing and just returns a _Promise_ that fufils to an empty object. Later on it may be used to load assets that take time but which we want to ensure have completed before starting the game. The `startGame` function is called once `loadAssets` has completed. The `startGame` function clears the existing body, creates the game area and adds a title. If you run it, you should see a rather boring grey rectangle appear.
 
 > [!NOTE]
 > Information about the `createChild` and `createGameArea` methods can be found in the [hcje/domTools](https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_domTools.html) module documentation.
@@ -157,7 +158,8 @@ Most games have music, but music can only be started in HTML games in response t
  * Load assets and set up the environment.
  */
 function loadAssets() {
-  return Promise.resolve();
+  const assets = {};
+  return Promise.resolve(assets);
 }
 /**
  * The main game loop.
@@ -168,7 +170,7 @@ function gameLoop(gameArea) {
 /**
  * Start the game.
  */ 
-async function startGame() {
+function startGame(assets) {
   const GAME_WIDTH = 672;
   const GAME_HEIGHT = 420;
   document.body.replaceChildren();
@@ -187,7 +189,7 @@ async function startGame() {
       {id: 'PLAY', label: 'Play'},
     ]
   })
-    .then((id) => gameLoop(gameArea)); 
+    .then((id) => gameLoop(gameArea, assets)); 
 }
 
 // execute the game
@@ -195,6 +197,9 @@ startGame();
 ```
 
 If you run this code, you should finish up with a welcome dialog appearing that closes when you click the play button.
+
+> [!NOTE]
+The `loadAssets` fulfils to an empty object, but this can be used later to return objects that might have been initialised in the function. This object is passed to the `startGame` function and then on to the `gameLoop`.
 
 > [!NOTE]
 > information about the `createDialog` method can be found in the [hcje/domTools](https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_domTools.html) module documentation.
@@ -210,12 +215,12 @@ Modify the `gameLoop` function so it contains code to create and position a simp
  * The main game loop.
  */
 function gameLoop(gameArea) {
+  const GAME_DIMENSIONS = gameArea.designDims;
   const mySprite = hcjeLib.sprites.createTextSprite(gameArea, "HELLO *WORLD*",
     { markdown: true,
       dimensions: {width: 64, height: 64}
     });
-  const gameDimensions = gameArea.designDims;
-  mySprite.position = {x: gameDimensions.width / 2, y: gameDimensions.height / 2, angle: Math.PI};
+  mySprite.position = {x: GAME_DIMENSIONS.width / 2, y: GAME_DIMENSIONS.height / 2, angle: Math.PI};
 }
 ```
 
@@ -225,3 +230,48 @@ This code creates a simple text sprite and then positions it near the middle of 
 > Information about the Sprite class can be found in the [hcje/sprites.Sprite](https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_sprites.Sprite.html) documentation
 
 That completes the getting started guide. To explore further techniques, check the other sections in this wiki.
+
+# Add a sprite from a texture
+
+This is where things start to get a bit more interesting. First let's modify the `loadAssets` function to load a sprite sheet.
+
+```
+function loadAssets() {
+  const assets = {};
+  return hcjeLib.sprites.loadSpriteSheet(
+    "assets/textures/sprite-sheet.json",
+    "assets/textures/sprite-sheet.png", 
+    new hcjeLib.domTools.TimeLimitedBusyIndicator()
+  )
+    .then((texture) => {
+      assets.texture = texture;
+      return assets;
+    });
+}
+```
+
+The texture object is added to the `assets` object once it has been loaded.
+
+> [!NOTE]
+> Information about the `loadSpriteSheet` method can be found in the [hcje/sprites](https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_sprites.html) module.
+
+No let's replace our text sprite with an image loaded from the texture. To do this we need to modify the `gameLoop` function as follows:
+
+* Remove the call to the `hcjeLib.sprites.createTextSprite` as we no longer want the text sprite.
+* Set the texture's `spriteFactory` property to a `DOMImageSpriteFactory`. The text will use this factory to create sprites.
+* Create a sprite using the texture's `createSprite` method.
+
+```
+function gameLoop(gameArea, assets) {
+  const GAME_DIMENSIONS = gameArea.designDims;
+  assets.texture.spriteFactory = new hcjeLib.sprites.DomImageSpriteFactory(gameArea);
+  const mySprite = assets.texture.createSprite("player.png", [
+    {name:"eating", interval:100, cycleType: hcjeLib.sprites.CycleType.OSCILLATE}
+  ]);
+   mySprite.position = {x: GAME_DIMENSIONS.width / 2, y: GAME_DIMENSIONS.height / 2, angle: Math.PI};
+}
+```
+
+
+
+There are sample configuration files in the _HCJE_ submodule in the folder _resources\_for\_submodule\_users_. You can **copy** these into the root folder of your project alongside _package.json_. 
