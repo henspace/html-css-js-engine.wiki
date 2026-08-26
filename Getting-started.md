@@ -113,9 +113,17 @@ We now need to use code in our _index.js_ script to clear the loading informatio
 
 ```js
 /**
- * Start the game.
+ * Load assets and set up the environment.
+ */
+function loadAssets() {
+  return Promise.resolve();
+}
+
+/**
+ * Start the game. Any body content is remove and the game area is created. Then a welcome dialog is displayed
+ * before calling the main gameLoop function.
  */ 
-async function startGame() {
+function startGame() {
   const GAME_WIDTH = 672;
   const GAME_HEIGHT = 420;
   document.body.replaceChildren();
@@ -128,23 +136,20 @@ async function startGame() {
 }
 
 // execute the game
-startGame();
+loadAssets()
+  .then(() => startGame());
 ```
 
-The initialisation code is in a function named `startGame` and at the very bottom of the file we call `startGame()` to get going. The function clears the existing body, creates the game area and adds a title. If you run it, you should see a rather boring grey rectangle appear.
+At the very bottom of the example code we call the `loadAssets` function. This function currently does nothing and just returns a resolved _Promise_. Later on it may be used to load assets that take time but which we want to ensure have completed before starting the game. The `startGame` function is called once `loadAssets` has completed. The `startGame` function clears the existing body, creates the game area and adds a title. If you run it, you should see a rather boring grey rectangle appear.
 
 > [!NOTE]
 > Information about the `createChild` and `createGameArea` methods can be found in the [hcje/domTools](https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_domTools.html) module documentation.
-
-> [!NOTE]
-> We've made the `startGame` function asynchronous as we may need to await other initialisation functions later in the code. It's not necessary at the moment but it could useful later on.
 
 # Add a welcome dialog
 
 Most games have music, but music can only be started in HTML games in response to a user action. So, in most games you will want to start with a button being clicked. In this code modification, we'll make the following changes:
 
-* Create a `loadAssets` functions. This will load things like sprite sheets or music when we get round to writing it.
-* Create a `gameLoop` function. This will hold our main game code, again when we get round to writing it.
+* Create a `gameLoop` function. This will hold our main game code when we get round to writing it.
 * Modify `startGame` to create a welcome dialog and then call the `gameLoop` function.
 
 ```js
@@ -173,7 +178,7 @@ async function startGame() {
   });
   const title = new hcjeLib.domTools.createChild(gameArea, 'p', 'game-title');
   title.innerText = 'My game';
-
+  
   hcjeLib.domTools.createDialog({
     title: "Welcome",
     markdown: "Click the *PLAY* button to get started.",
@@ -182,8 +187,7 @@ async function startGame() {
       {id: 'PLAY', label: 'Play'},
     ]
   })
-    .then((id) => loadAssets()) 
-    .then((id) => gameLoop(gameArea)) 
+    .then((id) => gameLoop(gameArea)); 
 }
 
 // execute the game
@@ -197,7 +201,7 @@ If you run this code, you should finish up with a welcome dialog appearing that 
 
 # Add a sprite
 
-To make things a little more interesting, let's add a simple text sprite in our game loop
+To make things a little more interesting, let's add a simple text sprite in our game loop. We're using a text sprite so we don't have to worry about loading images.
 
 Modify the `gameLoop` function so it contains code to create and position a simple text sprite.
 
