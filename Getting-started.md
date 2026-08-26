@@ -285,3 +285,4 @@ animator.active = true;
 
 These lines simply create an `Animator` and then add the sprite to the list of targets that need to be regularly updated and finally turns the animator on.
 
+If you run the code, the sprite should now be animated.
