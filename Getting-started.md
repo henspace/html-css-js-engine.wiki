@@ -121,8 +121,7 @@ function loadAssets() {
 }
 
 /**
- * Start the game. Any body content is remove and the game area is created. Then a welcome dialog is displayed
- * before calling the main gameLoop function.
+ * Start the game.
  */ 
 function startGame(assets) {
   const GAME_WIDTH = 672;
@@ -141,7 +140,8 @@ loadAssets()
   .then((assets) => startGame(assets));
 ```
 
-At the very bottom of the example code we call the `loadAssets` function. This function currently does nothing and just returns a _Promise_ that fufils to an empty object. Later on it may be used to load assets that take time but which we want to ensure have completed before starting the game. The `startGame` function is called once `loadAssets` has completed. The `startGame` function clears the existing body, creates the game area and adds a title. If you run it, you should see a rather boring grey rectangle appear.
+At the very bottom of the example code we call the `loadAssets` function. This function currently does nothing and just returns a _Promise_ that fufils to an empty object. Later on it may be used to load assets that take time but which we want to ensure have completed before starting the game. The `startGame` function is called once `loadAssets` has completed. The `startGame` function clears the existing body, creates the 
+[GameArea](https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_domTools.GameArea.html) and adds a title. If you run it, you should see a rather boring grey rectangle appear.
 
 > [!NOTE]
 > Information about the `createChild` and `createGameArea` methods can be found in the [hcje/domTools](https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_domTools.html) module documentation.
@@ -150,8 +150,8 @@ At the very bottom of the example code we call the `loadAssets` function. This f
 
 Most games have music, but music can only be started in HTML games in response to a user action. So, in most games you will want to start with a button being clicked. In this code modification, we'll make the following changes:
 
-* Create a `gameLoop` function. This will hold our main game code when we get round to writing it.
-* Modify `startGame` to create a welcome dialog and then call the `gameLoop` function.
+* Create a `playGame` function. This will hold our main game code when we get round to writing it.
+* Modify `startGame` to create a welcome dialog and then call the `playGame` function.
 
 ```js
 /**
@@ -164,7 +164,7 @@ function loadAssets() {
 /**
  * The main game loop.
  */
-function gameLoop(gameArea) {
+function playGame(gameArea) {
 }
 
 /**
@@ -189,7 +189,7 @@ function startGame(assets) {
       {id: 'PLAY', label: 'Play'},
     ]
   })
-    .then((id) => gameLoop(gameArea, assets)); 
+    .then((id) => playGame(gameArea, assets)); 
 }
 
 // execute the game
@@ -199,22 +199,22 @@ startGame();
 If you run this code, you should finish up with a welcome dialog appearing that closes when you click the play button.
 
 > [!NOTE]
-The `loadAssets` fulfils to an empty object, but this can be used later to return objects that might have been initialised in the function. This object is passed to the `startGame` function and then on to the `gameLoop`.
+The `loadAssets` fulfils to an empty object at the moment, but this will be used later to return objects that are loaded in the function. This object is passed to the `startGame` function and then on to the `playGame`.
 
 > [!NOTE]
 > information about the `createDialog` method can be found in the [hcje/domTools](https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_domTools.html) module documentation.
 
 # Add a sprite
 
-To make things a little more interesting, let's add a simple text sprite in our game loop. We're using a text sprite so we don't have to worry about loading images.
+To make things a little more interesting, let's add a simple text [Sprite](https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_sprites.Sprite.html) to our game. We're using a text sprite so we don't have to worry about loading images.
 
-Modify the `gameLoop` function so it contains code to create and position a simple text sprite.
+Modify the `playGame` function as shown below:
 
 ```js
 /**
  * The main game loop.
  */
-function gameLoop(gameArea) {
+function playGame(gameArea) {
   const GAME_DIMENSIONS = gameArea.designDims;
   const mySprite = hcjeLib.sprites.createTextSprite(gameArea, "HELLO *WORLD*",
     { markdown: true,
@@ -226,25 +226,20 @@ function gameLoop(gameArea) {
 
 This code creates a simple text sprite and then positions it near the middle of the game area and rotated by 180°(&pi; radians). It's not actually centred as the position property is the sprite's top-left corner and not its centre.
 
->[!NOTE]
-> Information about the Sprite class can be found in the [hcje/sprites.Sprite](https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_sprites.Sprite.html) documentation
-
-That completes the getting started guide. To explore further techniques, check the other sections in this wiki.
-
 # Add a sprite from a texture
 
-This is where things start to get a bit more interesting. First let's modify the `loadAssets` function to load a sprite sheet. In this example, we assume you have a folder named `assets/textures` and containing an image file named `sprite-sheet.png` and an associated data file `sprite-sheet.json`. In this guide the image contains three frames as shown below:
+This is where things start to get a bit more interesting. First let's modify the `loadAssets` function to load a sprite sheet. In this example, we assume you have a folder named `assets/textures` and this contains the image `sprite-sheet.png` and associated data file `sprite-sheet.json`. In this guide the image contains three frames as shown below:
 
 <table>
 <tr><td>player_eating0.png</td><td>player_eating1.png</td><td>player_eating2.png</td></tr> 
 </table>
 
-These represent a sprite with a basename of _player.png_, a state of _eating_, and with three frames, 0, 1 and 2.
+These represent a sprite with a basename of _player.png_, a state of _eating_, and three frames, 0, 1 and 2.
 
 > [!NOTE]
-You can find sample files for this guide in the _HCJE_ submodule in the folder _resources\_for\_submodule\_users\assets\textures_. You can **copy** these into your source folder. 
+You can find sample files for this guide in the _HCJE_ submodule in the folder _resources\_for\_submodule\_users\assets\textures_. You can **copy** these into your _source/assets/textures_ folder. Refer to the [hcje/sprites](https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_sprites.html) module for details on how to create your own sprite sheets.
 
-```
+```js
 function loadAssets() {
   const assets = {};
   return hcjeLib.sprites.loadSpriteSheet(
@@ -264,14 +259,14 @@ The texture object is added to the `assets` object once it has been loaded.
 > [!NOTE]
 > Information about the `loadSpriteSheet` method can be found in the [hcje/sprites](https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_sprites.html) module.
 
-No let's replace our text sprite with an image loaded from the texture. To do this we need to modify the `gameLoop` function as follows:
+Now the texture is loaded, let's replace our text sprite with an image loaded from the texture. To do this we need to modify the `playGame` function as follows:
 
 * Remove the call to the `hcjeLib.sprites.createTextSprite` as we no longer want the text sprite.
-* Set the texture's `spriteFactory` property to a `DOMImageSpriteFactory`. The text will use this factory to create sprites.
+* Set the texture's `spriteFactory` property to a [DOMImageSpriteFactory](https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_sprites.DomImageSpriteFactory.html). The texture will use this factory to create sprites.
 * Create a sprite using the texture's `createSprite` method.
 
-```
-function gameLoop(gameArea, assets) {
+```js
+function playGame(gameArea, assets) {
   const GAME_DIMENSIONS = gameArea.designDims;
   assets.texture.spriteFactory = new hcjeLib.sprites.DomImageSpriteFactory(gameArea);
   const mySprite = assets.texture.createSprite("player.png", [
@@ -280,7 +275,13 @@ function gameLoop(gameArea, assets) {
    mySprite.position = {x: GAME_DIMENSIONS.width / 2, y: GAME_DIMENSIONS.height / 2, angle: Math.PI};
 }
 ```
+You should finish up with a sprite towards the middle of the screen, but it won't be animated yet. To animate the sprite, we need to add an [Animator](https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_sprites.Animator.html) to the game and update it. Add the following lines to the bottom of your `playGame` function.
 
-You should finish up with a sprite towards the middle of the screen, but it won't be animated yet.
+```js
+const animator = new hcjeLib.sprites.Animator();
+animator.addTarget(mySprite);
+animator.active = true;
+```
 
+These lines simply create an `Animator` and then add the sprite to the list of targets that need to be regularly updated and finally turns the animator on.
 
