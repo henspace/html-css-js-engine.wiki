@@ -260,9 +260,6 @@ The `loadSpriteSheet` method creates a [TextureManager](https://henspace.github.
 > [!NOTE]
 > Information about the `loadSpriteSheet` method can be found in the [hcje/sprites](https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_sprites.html) module.
 
-> [!TIP]
-> You can use any naming convention you want for the images in the sprite sheet, but if you follow the default convention you will not need to create your own [frameNameGenerator](https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_sprites.html#~frameNameGenerator) function.
-
 Now the texture is loaded, let's replace our text sprite with an image loaded from the texture. To do this we need to modify the `playGame` function as follows:
 
 * Remove the call to the `hcjeLib.sprites.createTextSprite` as we no longer want the text sprite.
@@ -277,6 +274,11 @@ function playGame(gameArea, assets) {
    mySprite.position = {x: GAME_DIMENSIONS.width / 2, y: GAME_DIMENSIONS.height / 2, angle: Math.PI};
 }
 ```
+
+> [!TIP]
+> ALthough you can use any naming convention you want for the images in the sprite sheet, if you follow the default convention you will not need to pass your own [frameNameGenerator](https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_sprites.html#~frameNameGenerator) function to the `createSprite` method. For a base name of STEM.EXT, a state of RUNNING and a frame number of five, the name of the entry in the sprite sheet is expected to be  _STEM\_RUNNING5.EXT_. The `createSprite` method always starts looking for frame 0, then 1 and so on until it ceases to find a frame.
+
+
 You should finish up with a sprite towards the middle of the screen, but it won't be animated yet. To animate the sprite, we need to add an [Animator](https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_sprites.Animator.html) to the game and update it. Add the following lines to the bottom of your `playGame` function.
 
 ```js
@@ -285,6 +287,8 @@ animator.addTarget(mySprite);
 animator.active = true;
 ```
 
-These lines simply create an `Animator` and then add the sprite to the list of targets that need to be regularly updated and finally turns the animator on.
+These lines simply create an `Animator`, add the sprite to the list of targets that need to be regularly updated, and finally turn the animator on.
 
 If you run the code, the sprite should now be animated.
+
+# Make the sprite respond to user input
