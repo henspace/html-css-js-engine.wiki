@@ -233,7 +233,14 @@ That completes the getting started guide. To explore further techniques, check t
 
 # Add a sprite from a texture
 
-This is where things start to get a bit more interesting. First let's modify the `loadAssets` function to load a sprite sheet.
+This is where things start to get a bit more interesting. First let's modify the `loadAssets` function to load a sprite sheet. In this example, we assume you have a folder named `assets/textures` and containing an image file named `sprite-sheet.png` and an associated data file `sprite-sheet.json`. In this guide the image contains three frames as shown below:
+
+<table>
+<tr><td>player_eating0</td><td>player_eating1</td><td>player_eating2</td></tr> 
+</table>
+
+> [!NOTE]
+You can find sample files for this guide in the _HCJE_ submodule in the folder _resources\_for\_submodule\_users\assets\textures_. You can **copy** these into your source folder. 
 
 ```
 function loadAssets() {
@@ -273,5 +280,3 @@ function gameLoop(gameArea, assets) {
 ```
 
 
-
-There are sample configuration files in the _HCJE_ submodule in the folder _resources\_for\_submodule\_users_. You can **copy** these into the root folder of your project alongside _package.json_. 
