@@ -330,4 +330,4 @@ This makes tapping or clicking on the game area respond as though the spacebar h
 > [!NOTE]
 > The _pointerdown_ event does not repeat, so if you wanted to use a keyboard repeat and simulate it with the pointerdown event, this will not work as you would like. The _HCJE_ does provide a [Button](https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_domTools.Button.html) class which can be used. Have a look at [Making a fullscreen repeating button](making-a-fullscreen-repeating-button).
 
-
+That concludes the getting started tutorial. There are a lot more pages covering other topics that you might like to take a look at.
