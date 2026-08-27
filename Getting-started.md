@@ -319,7 +319,9 @@ keyboard.addDownListener(" ", {
 });
 ```
 
-If you run it now, you should see the sprite move up when you tap the spacebar. OK! It's not really a jump yet. So we can respond to the `GameArea` being tapped add the following line below where we added the down listener.
+If you run it now, you should see the sprite move up when you tap the spacebar. OK! It's not really a jump yet, but we'll look at that later. 
+
+Our users might not have a keyboard, so let's make the game respond to the `GameArea` being tapped. Add the following line below where we added the down listener.
 
 ```js
 gameArea.addEventListener("pointerdown", () => hcjeLib.device.Keyboard.simulateKeydown(" "));
@@ -328,6 +330,57 @@ gameArea.addEventListener("pointerdown", () => hcjeLib.device.Keyboard.simulateK
 This makes tapping or clicking on the game area respond as though the spacebar has been pressed.
 
 > [!NOTE]
-> The _pointerdown_ event does not repeat, so if you wanted to use a keyboard repeat and simulate it with the pointerdown event, this will not work as you would like. The _HCJE_ does provide a [Button](https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_domTools.Button.html) class which can be used. Have a look at [Making a fullscreen repeating button](making-a-fullscreen-repeating-button).
+> The _pointerdown_ event does not repeat. If you want to use a keyboard repeat and simulate it with the _pointerdown_ event, this will not work. However, the _HCJE_ does provide a [Button](https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_domTools.Button.html) class which can be used. Have a look at [Making a fullscreen repeating button](making-a-fullscreen-repeating-button) to see how this is done.
+
+Now let's address the fact that the sprite is not really jumping.
+
+# Adding dynamics
+
+To make our sprite more dynamic we need to add a [Dynamics](https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_sprites.Dynamics.html) object. This will make the sprite respond to its velocity and acceleration if it is being updated by an [Animator](https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_sprites.Animator.html).
+
+Modify the `playGame` function so that just after `mySprite` is created, you add the following line:
+
+```js
+mySprite.dynamics = new hcjeLib.sprites.Dynamics();
+```
+
+The sprite will now have velocity and acceleration. Now change the `jump` function so that instead of changing the position of the sprite, it gives it a vertical velocity.
+
+```js
+function jump(sprite) {
+  sprite.dynamics.vy = -200;
+}
+```
+Now when you tap the spacebar, the sprite will move up. Unfortunately, it will keep rising. Let's add some gravity to pull it back down. Modify the jump function:
+
+```js
+function jump(sprite) {
+  sprite.dynamics.vy = -200;
+  sprite.dynamics.ay = 300;
+}
+```
+OK! It's better, but now it will fall off the bottom of the game. When we created the [Dynamics](https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_sprites.Dynamics.html) we could have passed a [DynamicLimiter](https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_sprites-DynamicsLimiter.html) to the constructor. Let's do that now. 
+
+Above the line in `playGame` where we set the `mySprites.dynamics` property, create a `DynamicLimiter` and then pass it into the constructor of the `Dynamics` object.
+
+```js
+  const limiter = {
+    limit: (target, dynamics) => {
+      let position = target.position;
+      const bounds = target.bounds; 
+      if (position.y + bounds.height > GAME_DIMENSIONS.height) {
+        position.y = GAME_DIMENSIONS.height - bounds.height;
+        dynamics.vy = 0;
+        dynamics.ay = 0;
+      }
+    }
+  };
+  mySprite.dynamics = new hcjeLib.sprites.Dynamics(limiter);
+```
+
+The sprite should now stop falling when it hits the bottom of the game area. In a real game you might want to add a bit of bounce of course.
+
+> [!NOTE]
+> In the above code, we used a [Dynamics](https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_sprites-DynamicsLimiter.html) to limit the motion of the sprite. The [Sprite](https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_sprites.Sprite.html) also supports use of a [BaseSpriteAdjuster](https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_sprites.BaseSpriteAdjuster.html). This could do the same thing but is generally reserved for more complex interactions.
 
 That concludes the getting started tutorial. There are a lot more pages covering other topics that you might like to take a look at.
