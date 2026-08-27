@@ -14,17 +14,29 @@ The one serious limitation of this code is that the spacebar will repeat, but _p
 Remove the `gameArea.addEventListener` line and replace with a button:
 
 ```js
-  new hcjeLib.domTools.Button({
-    parentElement: gameArea,
-    url: "",
-    label: "",
-    onClick: () => hcjeLib.device.Keyboard.simulateKeydown(" "),
-    className: "cover-gamearea-button",
-    interval: hcjeLib.domTools.SIM_KBD_INTERVAL 
-  });
+new hcjeLib.domTools.Button({
+  parentElement: gameArea,
+  url: "",
+  label: "",
+  onClick: () => hcjeLib.device.Keyboard.simulateKeydown(" "),
+  className: "cover-gamearea-button",
+  interval: hcjeLib.domTools.SIM_KBD_INTERVAL 
+});
 ```
 
 Then add the following styling to your css file:
 
 ```css
+.cover-gamearea-button {
+  border: none;
+  height: 100%;
+  margin: 0;
+  max-width: 100%;
+  opacity: 0;
+  position: absolute;
+  top: 0px;
+  width: 100%;
+}
 ```
+
+Tapping or holding down your pointer on the game area should now respond in the same way as pressing the spacebar.
