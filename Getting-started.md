@@ -295,3 +295,39 @@ These lines simply create an `Animator`, add the sprite to the list of targets t
 If you run the code, the sprite should now be animated.
 
 # Make the sprite respond to user input
+
+First, we'll make the sprite respond to the spacebar being pressed. To do this, add the following function:
+
+```js
+/**
+ * Make sprite jump.
+ */
+function jump() {
+  const position = sprite.position;
+  position.y -= 2;
+  sprite.position = position;
+}
+```
+
+Then add the following code to the bottom of the `playGame` function to create a [Keyboard](https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_device.Keyboard.html) instance to respond to the spacebar:
+
+```js
+const keyboard = new hcjeLib.device.Keyboard();
+keyboard.addDownListener(" ", {
+  callback: () => jump(mySprite),
+  noRepeat: false
+});
+```
+
+If you run it now, you should see the sprite move up when you tap the spacebar. OK! It's not really a jump yet. So we can respond to the `GameArea` being tapped add the following line below where we added the down listener.
+
+```js
+gameArea.addEventListener("pointerdown", () => hcjeLib.device.Keyboard.simulateKeydown(" "));
+```
+
+This makes tapping or clicking on the game area respond as though the spacebar has been pressed.
+
+> [!NOTE]
+> The _pointerdown_ event does not repeat, so if you wanted to use a keyboard repeat and simulate it with the pointerdown event, this will not work as you would like. The _HCJE_ does provide a [Button](https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_domTools.Button.html) class which can be used. Have a look at [Making a fullscreen repeating button](making-a-fullscreen-repeating-button).
+
+
