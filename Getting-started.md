@@ -334,7 +334,7 @@ This makes tapping or clicking on the game area respond as though the spacebar h
 
 Now let's address the fact that the sprite is not really jumping.
 
-# Adding dynamics
+# Add dynamics
 
 To make our sprite more dynamic we need to add a [Dynamics](https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_sprites.Dynamics.html) object. This will make the sprite respond to its velocity and acceleration if it is being updated by an [Animator](https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_sprites.Animator.html).
 
