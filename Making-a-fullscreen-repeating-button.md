@@ -87,5 +87,3 @@ Above the line in `playGame` where we set the `mySprites.dynamics` property, cre
 
 The sprite should now stop falling when it hits the bottom of the game area. In a real game you might want to add a bit of bounce of course.
 
-That concludes the getting started tutorial. There are a lot more pages covering other topics that you might like to take a look at.
-
