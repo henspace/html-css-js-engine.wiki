@@ -34,4 +34,4 @@ The following code shows the construction of a simple [MenuBar](https://henspace
 ```
 
 > [!NOTE]
-> The _HCJE_ includes a number of images that can be used for buttons. You can use these in your project. However, the location of the _HCJE_ files will change depending on whether you are running directly from the source code or from a built version. Because of this movement, you should use the `hjceLib.utils.getHcjeAssetHref` method to get the correct location at run time. You can see this in the example above.
+> The code above uses images from the *HCJE* for the buttons. These are located using the `hcjeLib.utils.getHcjeAssetHref` method. See [Using HCJE assets](using-hcje-assets) for more information.
