@@ -1,4 +1,4 @@
-Sometimes you might have a simple game where you want to be able to hold down the spacebar or press down on the screen to perform an action. This could be done with the following code which calls the a `move` function in response to either the spacebar or the `gameArea` being pressed; the `gameArea` variable in this code is an instance of [GameArea](https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_domTools.GameArea.html):
+Sometimes you might have a simple game where you want to be able to hold down the spacebar or press down on the screen to perform an action. This could be done with the following code which calls a `move` function in response to either the spacebar or the `gameArea` being pressed; the `gameArea` variable in this code is an instance of [GameArea](https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_domTools.GameArea.html):
 
 ```js
   const keyboard = new hcjeLib.device.Keyboard();
