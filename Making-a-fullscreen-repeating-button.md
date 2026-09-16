@@ -9,7 +9,7 @@ Sometimes you might have a simple game where you want to be able to hold down th
   gameArea.addEventListener("pointerdown", () => hcjeLib.device.Keyboard.simulateKeydown(" "));
 ```
 
-The one serious limitation of this code is that the spacebar will repeat, but _pointerdown_ events do not. To get around this, we can place an invisible [Button](https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_domTools.Button.html) over the entire game area.
+The one serious limitation of this code is that the spacebar will repeat, but _pointerdown_ events do not. To get around this, we can place an invisible [Button](https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_domTools.Button.html) over the entire game area and listen to that instead of the game area.
 
 Remove the `gameArea.addEventListener` line and replace with a button:
 
@@ -39,5 +39,5 @@ Then add the following styling to your css file:
 }
 ```
 
-Tapping or holding down your pointer on the game area should now respond in the same way as pressing the spacebar. It's still not really a jump though. Let's fix that.
+Tapping or holding down your pointer on the game area, which is now covered with an invisible button, should now respond in the same way as pressing the spacebar.
 
