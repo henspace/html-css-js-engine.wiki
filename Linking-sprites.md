@@ -1,4 +1,4 @@
-A sprite can be configured to follow another sprite by adding it to a sprites followers. This is achieved by calling the `addFollower` method of the [Sprite](https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_sprites.Sprite.html) class.
+A sprite can be configured to follow another sprite by adding it to a sprite's followers. This is achieved by calling the `addFollower` method of the [Sprite](https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_sprites.Sprite.html) class.
 
 In the following code a text sprite is created which follows an image sprite. The following objects are presumed to have been previously initialised in the code:
 
@@ -23,7 +23,5 @@ animator.addTarget(sprite);
 ```
 
 > [!IMPORTANT]
-> The container for the label sprite is set to the same container, `gameArea` as the textureManager's `spriteFactory`. This is important to ensure the follower is positioned correctly relative to the leading sprite.
-
-> [!IMPORTANT]
-> Only the leading sprite is added to the animator. The leading sprite automatically updates its followers.
+> * The container for the label sprite is set to the same container, `gameArea` as the textureManager's `spriteFactory`. This is important to ensure the follower is positioned correctly relative to the leading sprite.
+> * Only the leading sprite is added to the animator. The leading sprite automatically updates its followers.
