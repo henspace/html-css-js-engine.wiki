@@ -25,3 +25,15 @@ hcjeLib.sprites.loadSpriteSheet(
       [{name:"flying", interval: 100, cycleType: hcjeLib.sprites.CycleType.OSCILLATE}]);
   });
 ```
+
+# Text sprites
+
+To create a text sprite merely call the `createTextSprite` function from the (hcje/sprites)[https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_sprites.html] module.
+
+``` js
+const textSprite = hcjeLib.sprites.createTextSprite(gameArea, `Hello World`, {
+  dimensions: {width: 64, height: 0},
+  markdown: false
+});
+
+```
