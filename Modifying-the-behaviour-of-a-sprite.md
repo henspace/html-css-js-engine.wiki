@@ -4,7 +4,7 @@ There are three ways in which a sprite's behaviour can be changed. All rely on t
 
 Sprites are normally stationary except for any animation that is applied. To make sprites move you need to set the sprite's `dynamics` property to a [Dynamics](https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_sprites.Dynamics.html) instance. For example:
 
-```
+``` js
 sprite.dynamics = new hcjeLib.sprites.Dynamics();
 ```
 
@@ -14,7 +14,7 @@ If you change the properties of the dynamics instance, the `Animator` will autom
 
 The `Dynamics` object can also be provided with a [DynamicsLimiter](https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_sprites-DynamicsLimiter.html) instance when it is constructed. The limiter can then modify the result of any dynamics on each frame. An example of a limiter is shown below:
 
-```
+``` js
 const GAME_DIMENSIONS = gameArea.designDims;
 const limiter = {
   limit: (target, dynamics) => {
@@ -38,7 +38,7 @@ The limiters described above belong to the `Dynamics` objects because they are i
 
 Adjusters are implemented by setting the sprite's `adjuster` property to an appropriate adjuster instance. For example:
 
-```
+``` js
 sprite.position = {x: 0, y: 0, angle:0};
 const adjuster = new hcjeLib.sprites.ReachTargetXY(sprite, 100, 100);
 adjuster.onCompletion = () => {
