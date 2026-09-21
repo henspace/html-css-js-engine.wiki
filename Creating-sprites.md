@@ -28,7 +28,7 @@ hcjeLib.sprites.loadSpriteSheet(
 
 # Text sprites
 
-To create a text sprite merely call the `createTextSprite` function from the (hcje/sprites)[https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_sprites.html] module.
+To create a text sprite merely call the `createTextSprite` function from the [hcje/sprites](https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_sprites.html) module.
 
 ``` js
 const textSprite = hcjeLib.sprites.createTextSprite(gameArea, `Hello World`, {
