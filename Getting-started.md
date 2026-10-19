@@ -381,6 +381,6 @@ Above the line in `playGame` where we set the `mySprites.dynamics` property, cre
 The sprite should now stop falling when it hits the bottom of the game area. In a real game you might want to add a bit of bounce of course.
 
 > [!NOTE]
-> In the above code, we used a [Dynamics](https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_sprites-DynamicsLimiter.html) to limit the motion of the sprite. The [Sprite](https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_sprites.Sprite.html) also supports use of a [BaseSpriteAdjuster](https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_sprites.BaseSpriteAdjuster.html). This could do the same thing but is generally reserved for more complex interactions.
+> In the above code, we used a [Dynamics](https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_sprites-DynamicsLimiter.html) object to limit the motion of the sprite. The [Sprite](https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_sprites.Sprite.html) also supports use of a [BaseSpriteAdjuster](https://henspace.github.io/html-css-js-engine/jsdoc/engine/module-hcje_sprites.BaseSpriteAdjuster.html). This could do the same thing but is generally reserved for more complex interactions.
 
 That concludes the getting started tutorial. There are a lot more pages covering other topics that you might like to take a look at.
